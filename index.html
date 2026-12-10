@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Étiquettes pour tableau électrique</title>
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -10,7 +11,7 @@
 	<link rel="icon" type="image/png" href="img/wrench-adjustable-circle.png" />
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 	<style>
 
 		.btn {
@@ -421,7 +422,7 @@
 			<!-- Button trigger modal -->
 			<div class="row my-5 d-flex justify-content-center">
 				<div class="col-8">
-					Pour sauvegarder votre travail, copier ce lien dans un email ou espace de votre choix :</br>
+					Pour sauvegarder votre travail, copier ce lien dans un email ou espace de votre choix :<br>
 					<a class="btn btn-secondary action-save" @click="copyPermalink()"><i
 							class="bi bi-box-arrow-up-right"></i> Copier le lien permanent</a>
 					<input type="text" class="form-control d-inline-block permalink mt-2 ms-2" :value="toPermaLink()"
@@ -510,7 +511,7 @@
 										</div>
 									</div>
 									<div class="mb-4 row">
-										<label for="selectSize" class="col-sm-3 col-form-label">Couleur module</label>
+										<label for="selectColor" class="col-sm-3 col-form-label">Couleur module</label>
 										<div class="col-sm-9">
 											<select id="selectColor" class="form-select" v-model="selectedModule.col"
 												@change="editModule($event,'color')">
@@ -563,7 +564,7 @@
 					</div>
 					<div class="col-3 align-self-end">
 						<a
-							href='?json&format=3cm&data=[{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Prise de courant","l":""},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Lave linge","l":"Buanderie"},{"a":"Prise de courant"},{"a":"Prise de courant"},{"a":"Prise de courant"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Plaque de cuisson","l":"Cuisine"},{"a":"Lave vaisselle","l":"Cuisine"},{"a":"Four","l":"Cuisine"},{"a":"Prise de courant"}]}]'>
+							href='?json&format=3cm&data=[{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Prise de courant","l":""},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Lave linge","l":"Buanderie"},{"a":"Prise de courant"},{"a":"Prise de courant"},{"a":"Prise de courant"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Plaque de cuisson","l":"Cuisine"},{"a":"Lave vaisselle","l":"Cuisine"},{"a":"Four","l":"Cuisine"},{"a":"Prise de courant"}]}]#etiquettes'>
 							<img src="img/LEXMAN-3-rangées-39-modules-T4.jpg" class="img-fluid">
 						</a>
 					</div>
@@ -584,7 +585,7 @@
 						</a>
 					</div>
 					<div class="col-3">
-						<a href='?json&format=3cm&data=[{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Prise de courant","l":""},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Lave linge","l":"Buanderie"},{"a":"Prise de courant"},{"a":"Prise de courant"},{"a":"Prise de courant"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Plaque de cuisson","l":"Cuisine"},{"a":"Lave vaisselle","l":"Cuisine"},{"a":"Four","l":"Cuisine"},{"a":"Prise de courant"}]}]'
+						<a href='?json&format=3cm&data=[{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Prise de courant","l":""},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"},{"a":"Éclairage"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Lave linge","l":"Buanderie"},{"a":"Prise de courant"},{"a":"Prise de courant"},{"a":"Prise de courant"}]},{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Plaque de cuisson","l":"Cuisine"},{"a":"Lave vaisselle","l":"Cuisine"},{"a":"Four","l":"Cuisine"},{"a":"Prise de courant"}]}]#etiquettes'
 							class="text-decoration-none text-reset">
 							LEXMAN T4<br>
 							3 rangées 39 modules
@@ -640,6 +641,7 @@
 								don</a>
 						</div>
 					</div>
+				</div>
 
 			</article>
 		</div>
@@ -656,6 +658,7 @@
 						électrique</a>. Icônes fournies ou
 					inspirées de <a class="text-decoration-none text-reset"
 						href="https://icons8.com/icon/set/household/ios">icons8.com</a>.
+				</span>
 			</div>
 
 			<ul class="nav col-md-4 justify-content-end">
@@ -734,9 +737,8 @@
 					return [...new Set(Object.values(this.applications))];
 				},
 				selectedModule: function () {
-					console.log('select ' + this.rangeeIndex);
-					console.log('module ' + this.moduleIndex);
-					return this.rangees[this.rangeeIndex].modules[this.moduleIndex];
+					const rangee = this.rangees[this.rangeeIndex];
+					return (rangee && rangee.modules[this.moduleIndex]) || {};
 				}
 
 			},
@@ -754,9 +756,18 @@
 					css +=' emplacement-' + (module.col ? module.col : 'default');
 					return css;
 				},
+				escapeHtml: function (text) {
+					return String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+						.replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+				},
 				loc: function (module) {
 					if (!module.loc) return '';
-					return module.loc.replaceAll('\n', '<br>')
+					// L'emplacement vient de l'URL (lien permanent) : tout le HTML est échappé (XSS),
+					// sauf la réduction de police <span class='font-8'>...</span> utilisée par les liens existants
+					return this.escapeHtml(module.loc)
+						.replaceAll('&lt;span class=&#39;font-8&#39;&gt;', "<span class='font-8'>")
+						.replaceAll('&lt;/span&gt;', '</span>')
+						.replaceAll('\n', '<br>');
 				},
 				changeIcon: function (module) {
 					if (this.isModuleSelected(module)) {
@@ -777,12 +788,12 @@
 					this.moduleIndex = idxMod;
 				},
 				isModuleSelected: function (module) {
-					return this.rangees[this.rangeeIndex].modules[this.moduleIndex] == module;
+					return this.selectedModule == module;
 				},
 
 				editModule: function (event, type) {
-					val = event.target.value;
-					let module = this.rangees[this.rangeeIndex].modules[this.moduleIndex];
+					const val = event.target.value;
+					const module = this.selectedModule;
 					if (type == 'application') {
 						module.app = val;
 						module.img = this.applications[val];
@@ -791,62 +802,63 @@
 					} else if (type == 'location') {
 						module.loc = val;
 					} else if (type == 'size') {
-						module.mod = val;
+						module.mod = Number(val);
 					} else if( type == 'color'){
 						module.col = val;
 					}
 				},
 				addRow: function () {
-					let rangee = { modules: [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}] }
-					this.rangees.push(rangee);
+					const modules = [];
+					for (let i = 0; i < this.taille; i++) {
+						modules.push({});
+					}
+					this.rangees.push({ modules: modules });
 				},
 				removeRow: function () {
 					this.rangees.pop();
+					// Évite de pointer sur une rangée supprimée (la modale planterait)
+					if (this.rangeeIndex >= this.rangees.length) {
+						this.rangeeIndex = Math.max(this.rangees.length - 1, 0);
+						this.moduleIndex = 0;
+					}
+				},
+				isEmptyModule: function (module) {
+					return !module.app && !module.loc;
+				},
+				rowSize: function (row) {
+					let size = 0;
+					for (const module of row) {
+						size += module.mod > 1 ? Number(module.mod) : 1;
+					}
+					return size;
 				},
 				checkRowSize(row) {
-					let rowSize = row.length;
-					for (module of row) {
-						if (module.mod != undefined && module.mod > 1) {
-							rowSize += module.mod - 1;
-						}
+					// Complète la rangée avec des modules vides
+					let missingMod = this.taille - this.rowSize(row);
+					while (missingMod > 0) {
+						row.push({});
+						missingMod--;
 					}
-					let missingMod = this.taille - rowSize;
-					if (missingMod > 0) {
-						while (missingMod > 0) {
-							row.push({});
-							missingMod--;
-						}
-					}
-
 				},
 				fixRowSize() {
-					console.log('test');
-					let row = this.rangees[this.rangeeIndex].modules;
-					let rowSize = row.length;
-					for (module of row) {
-						if (module.mod != undefined && module.mod > 1) {
-							rowSize += module.mod - 1;
-						}
-					}
-					let missingMod = this.taille - rowSize;
-					if (missingMod > 0) {
-						while (missingMod > 0) {
-							row.push({});
-							missingMod--;
-						}
-					}
-					if (missingMod < 0) {
-						while (missingMod < 0) {
-							row.pop();
-							missingMod++;
+					const rangee = this.rangees[this.rangeeIndex];
+					if (!rangee) return;
+					const row = rangee.modules;
+					this.checkRowSize(row);
+					// Rangée trop longue : on ne retire que des modules vides, en partant de la fin,
+					// jamais un module renseigné
+					let overflow = this.rowSize(row) - this.taille;
+					for (let i = row.length - 1; i >= 0 && overflow > 0; i--) {
+						if (i != this.moduleIndex && this.isEmptyModule(row[i])) {
+							row.splice(i, 1);
+							overflow--;
+							if (i < this.moduleIndex) {
+								this.moduleIndex--;
+							}
 						}
 					}
 				},
 				copyPermalink: function () {
-					console.log('-- json');
-					console.log(this.toData(true));
-					console.log('-- small');
-					console.log(this.toData());
 					navigator.clipboard.writeText(this.toPermaLink());
 				},
 				toPermaLink: function () {
@@ -856,8 +868,8 @@
 					// On travaille sur une copie
 					let data = JSON.parse(JSON.stringify(this.rangees));
 					// On supprime les associations img/app non modifiées
-					for (rangee of data) {
-						for (module of rangee.modules) {
+					for (const rangee of data) {
+						for (const module of rangee.modules) {
 							// suppression doublon
 							if (this.applications[module.app] == module.img) {
 								delete module.img;
@@ -878,10 +890,14 @@
 							delete module.mod;
 							delete module.col;
 						}
+						// Suppression des modules vides en fin de rangée uniquement :
+						// ceux du milieu sont gardés pour conserver la position des modules suivants
+						while (rangee.modules.length > 0
+							&& Object.values(rangee.modules[rangee.modules.length - 1]).every(v => v === undefined)) {
+							rangee.modules.pop();
+						}
 					}
 					data = JSON.stringify(data);
-					// suppression des modules vides
-					data = data.replaceAll(',{}', '');
 					if (!json) {
 						data = data.replaceAll('{', '(').replaceAll('}', ')');
 						data = data.replaceAll('":"', '~').replaceAll('","', '_');
@@ -897,8 +913,8 @@
 				},
 				addImageAndCheckSize(rangees) {
 					// Ajout des images manquantes
-					for (rangee of rangees) {
-						for (module of rangee.modules) {
+					for (const rangee of rangees) {
+						for (const module of rangee.modules) {
 							// ajout de l'image
 							if (!module.img) {
 								module.img = this.applications[module.app];
@@ -923,38 +939,50 @@
 						data = data.replaceAll('},{"modules"', '}]},{"modules"')
 						data = '[' + data + ']}]';
 					}
-					data = data.replaceAll('"a"', '"app"').replaceAll('"i"', '"img"');
-					data = data.replaceAll('"l"', '"loc"').replaceAll('"m"', '"mod"');
-					data = data.replaceAll('"c"', '"col"')
-
-					console.log(data);
-					json = JSON.parse(data);
+					const parsed = JSON.parse(data);
+					if (!Array.isArray(parsed)) {
+						throw new Error('Données invalides');
+					}
+					const rangees = this.expandKeys(parsed);
 
 					// Add images and check rows
-					this.addImageAndCheckSize(json);
+					this.addImageAndCheckSize(rangees);
 
-					return json;
+					return rangees;
+				},
+				expandKeys: function (rangees) {
+					// Clés courtes (a, i, l, m, c) vers clés longues, sur l'objet et non sur le texte JSON
+					// pour ne pas altérer une valeur saisie égale à "a", "l"...
+					const keys = { a: 'app', i: 'img', l: 'loc', m: 'mod', c: 'col' };
+					return rangees.map(rangee => ({
+						modules: ((rangee && rangee.modules) || []).map(module => {
+							const expanded = {};
+							for (const [key, value] of Object.entries(module || {})) {
+								expanded[keys[key] || key] = value;
+							}
+							return expanded;
+						})
+					}));
 				}
 			},
 			mounted() {
 
 				const urlParams = new URLSearchParams(window.location.search);
-				let data = urlParams.get('data');
-				let json = urlParams.has('json');
-				let format = urlParams.get('format');
-				if(format){
+				// URLSearchParams décode déjà la valeur : pas de second décodage
+				// (decodeURI plantait sur un « % » saisi dans un emplacement)
+				const data = urlParams.get('data');
+				const json = urlParams.has('json');
+				const format = urlParams.get('format');
+				if (['3cm', '3cm-app', '5cm'].includes(format)) {
 					this.format = format;
 				}
 				if (data) {
-					data = decodeURI(data);
-
-					console.log(data);
-
-					while (this.rangees.length > 0) {
-						this.rangees.pop();
+					try {
+						this.rangees = this.fromData(data, json);
+					} catch (error) {
+						console.error('Lien permanent illisible, tableau par défaut affiché', error);
+						this.addImageAndCheckSize(this.rangees);
 					}
-
-					this.rangees = this.fromData(data,json);
 				} else {
 					this.addImageAndCheckSize(this.rangees);
 				}
