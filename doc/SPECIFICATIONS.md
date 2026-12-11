@@ -211,6 +211,30 @@ Déjà couverts sans nouveau logo : boîtiers domotiques (Tydom, Tahoma, #9) et 
 
 Contraintes pour chaque logo : PNG 50 × 50 px avec transparence (RGBA), au style des logos existants de `img/`, nom en minuscules avec tirets, puis une entrée dans `applications` (`index.html`) et une ligne au § 4.4.
 
-## 7. Écarts connus
+## 7. Pistes issues des forks
+
+Revue des 20 forks du dépôt (décembre 2026) : 17 n'ont aucun commit propre. Les 3 autres apportent les pistes ci-dessous.
+
+**Logos du fork xuoja-acc** (`img/` de `xuoja-acc/etiquettes-tableau-electrique`, PNG 50 × 50 px, trait noir, même style que les logos existants). **Avant toute reprise, vérifier leur origine et leur licence** (pack d'icônes à attribution ?) auprès de l'auteur.
+
+| Logo du fork | Usage proposé | Issues |
+|---|---|---|
+| `portegarage.png` | logo `porte-garage` | #5, #7, #14 |
+| `tableauelec.png` | nouvelle application « Tableau divisionnaire » (départ vers un tableau secondaire : piscine, garage) | #6, #14 |
+| `alarm.png` | nouvelle application « Alarme » | — |
+| `radiateur.png` (ondes de chaleur) | réserve : « Chauffage » ou « Plancher chauffant » | — |
+| `pompeachaleur.png` | non retenu : climatiseur sans flocon, ne remplace pas un vrai logo PAC | — |
+| `chauffeeau.png`, `refrigerateur.png` | non retenus : variantes de logos existants | — |
+
+**Autres idées**
+
+- **5 rangées par page en 3 cm** (fork oryxr) : le saut de page se fait toutes les 3 rangées (`idxRg%3`). En 3 cm, 5 rangées tiennent sur un A4 paysage : rendre le saut dépendant du format, à vérifier en mode 18 modules (2 bandes par rangée).
+- **Application « Interrupteur différentiel disjoncteur »** (fork oliiivier) : protection de 3 modules d'une borne de recharge.
+- **Application « Délesteur / fils pilotes »** (fork oliiivier, saisie avec un disjoncteur) : à prévoir.
+- **Bonnes pratiques de couleur** (fork oliiivier, cf. #8, #11) : ocre pour les interrupteurs différentiels, bleu pour les circuits connectés, rouge pour le solaire. À proposer sous forme de conseils dans le mode d'emploi.
+- **Deuxième modèle d'exemple** : le tableau réel d'oliiivier (5 rangées : chauffage, cuisine, piscine, borne, domotique) pourrait inspirer un modèle plus complet dans la section Modèles.
+- **Non retenu** : le logo `home+control.png` du fork oliiivier est un logo de marque (Legrand).
+
+## 8. Écarts connus
 
 - « Prise de courant » et « Prise de courant » avec espace final sont deux entrées distinctes (sans terre / avec terre) qui s'affichent pareil dans la liste.
