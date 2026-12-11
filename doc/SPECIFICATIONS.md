@@ -1,0 +1,148 @@
+# Étiquettes pour tableau électrique — spécifications
+
+Référence commune pour suivre les demandes d'ajout dans les issues : chaque ajout (couleur, logo, application, emplacement…) se fait dans les listes ci-dessous **et** dans `index.html`.
+
+## 1. Objectif
+
+Générer et imprimer, depuis un simple navigateur, les étiquettes d'un tableau électrique domestique :
+
+- une étiquette par rangée, découpée en modules (1 module = 1,8 cm, largeur d'un disjoncteur standard) ;
+- pour chaque module : un logo, une application (ce que protège le disjoncteur) et un emplacement (pièce, zone) sur un bandeau de couleur ;
+- sauvegarde **sans compte ni serveur** : tout le tableau est stocké dans l'URL (lien permanent) ;
+- impression directe au format réel (Ctrl+P), compatible Chrome et Firefox.
+
+## 2. Technologies
+
+| Élément | Choix | Remarque |
+|---|---|---|
+| Hébergement | GitHub Pages | site statique, aucun serveur |
+| Page | un seul fichier `index.html` | HTML, CSS et JavaScript dans le même fichier |
+| Framework | Vue 3.5.13 (CDN) | `vue.global.prod.js`, sans étape de build |
+| Style | Bootstrap 5.2.3 + Bootstrap Icons 1.10.3 (CDN) | modale d'édition, boutons, grille |
+| Police | Roboto (Google Fonts) | texte des étiquettes |
+| Logos | PNG dans `img/` | nom du fichier = identifiant du logo |
+| Sauvegarde | lien permanent `?json&format=…&data=…` | JSON encodé par `encodeURIComponent` |
+| Impression | CSS `@media print` + `print-color-adjust: exact` | dimensions en cm, couleurs de fond forcées |
+
+Principe : rester simple, sans dépendance npm ni build ; toute nouvelle bibliothèque est à discuter dans une issue.
+
+## 3. Modèle de données
+
+Un tableau est une liste de rangées ; une rangée contient des modules. Clés courtes dans le lien permanent :
+
+| Clé lien | Clé code | Contenu | Exemple |
+|---|---|---|---|
+| `a` | `app` | application (texte libre ou valeur de la liste) | `"Four"` |
+| `i` | `img` | logo, omis s'il correspond à l'application | `"four"` |
+| `l` | `loc` | emplacement, `\n` pour un retour à la ligne | `"Cuisine"` |
+| `m` | `mod` | taille en modules, omise si 1 | `2` |
+| `c` | `col` | couleur du bandeau, omise si gris | `"bleu"` |
+
+Exemple : `?json&format=3cm&data=[{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Four","l":"Cuisine"}]}]`
+
+Une rangée compte **13 modules** (valeur fixe `taille: 13`) ; elle est complétée par des modules vides.
+
+## 4. Inventaires
+
+### 4.1 Formats d'étiquette
+
+| Valeur | Libellé | Hauteur imprimée (logo / application / emplacement) |
+|---|---|---|
+| `3cm` | 3cm | 1 cm / 0,7 cm / 1,3 cm |
+| `3cm-app` | 3cm (application) | 1,8 cm / 1,2 cm / bandeau masqué (donc sans couleur) |
+| `5cm` | 5cm | 1,8 cm / 1 cm / 2,2 cm |
+
+### 4.2 Tailles de module
+
+| Taille | Largeur | Usage courant |
+|---|---|---|
+| 1 | 1,8 cm | disjoncteur divisionnaire (défaut) |
+| 2 | 3,6 cm | interrupteur différentiel, parafoudre |
+| 3 | 5,4 cm | contacteur, télérupteur large |
+| 4 | 7,2 cm | interrupteur différentiel tétrapolaire |
+| 5 | 9 cm | — |
+| 6 | 10,8 cm | — |
+
+Choix dans la modale par 6 boutons (1 à 6).
+
+### 4.3 Couleurs du bandeau d'emplacement
+
+| Valeur | Libellé | Code |
+|---|---|---|
+| *(vide)* | (par défaut) | `#666666` gris |
+| `bleu` | Bleu | `#186b9c` |
+| `ocre` | Ocre | `#e49d21` |
+| `violet` | Violet | `#772581` |
+| `rouge` | Rouge | `#cc0000` |
+| `vert` | Vert | `#2F8125` |
+| `orange` | Orange | `#ff7100` |
+| `marron` | Marron | `#9C4918` |
+| `bleuvert` | Bleu vert | `#2dacb7` |
+
+Texte du bandeau : blanc, gras. Ajout d'une couleur : classe CSS `.emplacement-<valeur>` + option dans la liste « Couleur module ».
+
+### 4.4 Applications et logo associé
+
+| Application | Logo (`img/<logo>.png`) |
+|---|---|
+| *(espace)* | `none` |
+| Prise de courant | `prise` |
+| Prise de courant *(avec espace final)* | `prise-terre` |
+| Éclairage | `eclairage` |
+| Télérupteur | `eclairage` |
+| Chaudière | `chaudiere` |
+| Lave linge | `lave-linge` |
+| Sèche linge | `seche-linge` |
+| Lave vaisselle | `lave-vaisselle` |
+| Four | `four` |
+| Micro ondes | `micro-ondes` |
+| Plaque de cuisson | `plaque-cuisson` |
+| Hotte | `hotte` |
+| Sonnerie | `sonnerie` |
+| Interrupteur différentiel | `interrupteur-differentiel` |
+| Interphone | `interphone` |
+| VMC | `vmc` |
+| Disjoncteur | `disjoncteur` |
+| Radiateur | `radiateur` |
+| Climatiseur | `climatiseur` |
+| Chauffe eau | `chauffe-eau` |
+| Contacteur HP/HC | `contacteur-hphc` |
+| Chargeur de voiture | `chargeur-voiture` |
+| Volets | `volets` |
+| Réfrigérateur | `refrigerateur` |
+| Congélateur | `congelateur` |
+| Parafoudre | `parafoudre` |
+| Smart Home | `smart-home` |
+
+28 applications. L'application reste modifiable en texte libre ; le logo peut être changé indépendamment (clic sur le logo). Ajout : entrée dans `applications` (`index.html`) + PNG dans `img/`.
+
+### 4.5 Logos disponibles
+
+Utilisés par une application : `chargeur-voiture`, `chaudiere`, `chauffe-eau`, `climatiseur`, `congelateur`, `contacteur-hphc`, `disjoncteur`, `eclairage`, `four`, `hotte`, `interphone`, `interrupteur-differentiel`, `lave-linge`, `lave-vaisselle`, `micro-ondes`, `none`, `parafoudre`, `plaque-cuisson`, `prise`, `prise-terre`, `radiateur`, `refrigerateur`, `seche-linge`, `smart-home`, `sonnerie`, `vmc`, `volets` (27).
+
+Présents dans `img/` mais non proposés : `contacteur-jour-nuit`, `contacteur-jour-nuit2`, `refrigerateur2`, `empty`.
+
+Images du site (hors étiquettes) : `electric-panel-64`, `wrench-adjustable-circle` (favicon), `frangin`, `logo-frc`, `logo-icm`, photos de tableaux (`.jpg`, `.webp`).
+
+### 4.6 Emplacements proposés
+
+*(vide)*, Atelier, Buanderie, Bureau, Cave, Cellier, Chambre, Couloir, Cuisine, Entrée, Extérieur, Garage, Grenier, Salle à manger, Salle de bain, Salon, WC (16 + vide).
+
+Texte libre possible ; seul le HTML `<span class='font-8'>…</span>` (police réduite) est conservé, le reste est échappé.
+
+## 5. Suivi des demandes
+
+| Issue | Demande | État |
+|---|---|---|
+| #1 | Couleur par module | fait (§ 4.3), impression des couleurs OK |
+| #9 | « & » dans le lien permanent | corrigé, anciens liens relus |
+| #9 | Pictos domotique (Tydom, Tahoma), compteur solaire | à étudier (§ 4.4) |
+| #9 | Emplacements vides sans grisage | à étudier (§ 4.3) |
+| #9 | Nom du tableau | à étudier |
+
+Pour chaque nouvelle demande : ajouter une ligne ici et indiquer la section concernée.
+
+## 6. Écarts connus
+
+- Le mode d'emploi annonce « Je configure la taille et le nombre de modules par rangée », mais le nombre de modules par rangée est fixé à 13 dans le code.
+- « Prise de courant » et « Prise de courant » avec espace final sont deux entrées distinctes (sans terre / avec terre) qui s'affichent pareil dans la liste.
