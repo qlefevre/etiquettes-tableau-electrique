@@ -497,17 +497,17 @@
 										<!-- <input type="text" @change="editModule($event,'location')"> -->
 									</div>
 									<div class="mb-4 row">
-										<label for="selectSize" class="col-sm-3 col-form-label">Taille module</label>
+										<label id="labelSize" class="col-sm-3 col-form-label">Taille module</label>
 										<div class="col-sm-9">
-											<select id="selectSize" class="form-select" v-model="selectedModule.mod"
-												@change="editModule($event,'size')">
-												<option value="1">1</option>
-												<option value="2">2</option>
-												<option value="3">3</option>
-												<option value="4">4</option>
-												<option value="5">5</option>
-												<option value="6">6</option>
-											</select>
+											<div class="btn-group" role="group" aria-labelledby="labelSize">
+												<template v-for="size in 6">
+													<input type="radio" class="btn-check" name="radioSize" :id="'radioSize' + size"
+														autocomplete="off" :value="size" :checked="(selectedModule.mod || 1) == size"
+														@change="editModule($event,'size')">
+													<label class="btn btn-outline-secondary" :for="'radioSize' + size"
+														style="--bs-btn-color: var(--bs-body-color); --bs-btn-border-color: var(--bs-border-color); --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bs-primary); --bs-btn-active-border-color: var(--bs-primary);">{{size}}</label>
+												</template>
+											</div>
 										</div>
 									</div>
 									<div class="mb-4 row">
