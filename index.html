@@ -980,8 +980,15 @@
 					try {
 						this.rangees = this.fromData(data, json);
 					} catch (error) {
-						console.error('Lien permanent illisible, tableau par défaut affiché', error);
-						this.addImageAndCheckSize(this.rangees);
+						try {
+							// Ancien lien non encodé : un « & » saisi coupe le paramètre, on reprend tout le texte après data=
+							const search = window.location.search;
+							this.rangees = this.fromData(decodeURIComponent(search.substring(search.indexOf('data=') + 5)), json);
+						} catch (error2) {
+							console.error('Lien permanent illisible, tableau par défaut affiché', error2);
+							alert('Lien permanent illisible : le tableau par défaut est affiché.');
+							this.addImageAndCheckSize(this.rangees);
+						}
 					}
 				} else {
 					this.addImageAndCheckSize(this.rangees);
