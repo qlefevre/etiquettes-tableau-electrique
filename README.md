@@ -3,7 +3,7 @@
 Site disponible à cette adresse :
 https://qlefevre.github.io/etiquettes-tableau-electrique/
 
-![](/img/Etiquettes-pour-tableau-%C3%A9lectrique-photo.jpg)
+[![Étiquettes pour tableau électrique](/img/Etiquettes-pour-tableau-%C3%A9lectrique-photo.jpg)](https://qlefevre.github.io/etiquettes-tableau-electrique/)
 
 ## Mode d'emploi
 
