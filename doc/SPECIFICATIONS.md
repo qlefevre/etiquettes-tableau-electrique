@@ -163,6 +163,10 @@ Texte libre possible ; seul le HTML `<span class='font-8'>…</span>` (police r�
 | #7 | Piscine | manquant : application « Piscine » et logo `piscine.png` à créer (§ 4.4, § 4.5) |
 | #8 | Rangées de 18 modules (Schneider Resi9, Hager, Legrand) | fait (§ 3) : choix 13 / 18 modules par rangée, paramètre `modules` du lien permanent, rangée de 18 imprimée en 2 bandes (13 + 5) à coller bout à bout |
 | #8 | Couleur des icônes et du texte | à étudier (§ 4.3) |
+| #10 | Lien permanent tronqué (« & » non encodé dans « Ateliers 1&2 ») | corrigé par #9 : le lien d'origine se relit en entier |
+| #10 | Tableau de 4 rangées de 18 modules | fait par #8 |
+| #10 | Import / export JSON (suggestion d'une PR) | à étudier : bouton pour enregistrer et recharger un fichier `.json`, en plus du lien permanent |
+| #11 | Format 3 cm imprimé plus haut que 3 cm | corrigé : en impression 3 cm, logo limité à 0,8 cm, application et emplacement en 8 pt interligne 1,1 ; tient en 3 cm jusqu'à 2 lignes d'application et 4 lignes d'emplacement (au-delà, la ligne grandit) ; hauteur 2,8 cm (Schneider) non retenue |
 | #9 | « & » dans le lien permanent | corrigé, anciens liens relus |
 | #9 | Pictos domotique (Tydom, Tahoma), compteur solaire | à étudier (§ 4.4) |
 | #9 | Emplacements vides sans grisage | à étudier (§ 4.3) |
