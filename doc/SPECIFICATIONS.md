@@ -121,8 +121,12 @@ Texte du bandeau : blanc, gras. Ajout d'une couleur : classe CSS `.emplacement-<
 | Congélateur | `congelateur` |
 | Parafoudre | `parafoudre` |
 | Smart Home | `smart-home` |
+| Domotique | `smart-home` |
+| Prise extérieure | `prise-terre` |
+| Éclairage extérieur | `eclairage` |
+| Volet piscine | `volets` (provisoire) |
 
-31 applications. L'application reste modifiable en texte libre ; le logo peut être changé indépendamment (clic sur le logo). Ajout : entrée dans `applications` (`index.html`) + PNG dans `img/`.
+35 applications. L'application reste modifiable en texte libre ; le logo peut être changé indépendamment (clic sur le logo). Ajout : entrée dans `applications` (`index.html`) + PNG dans `img/`.
 
 ### 4.5 Logos disponibles
 
@@ -167,10 +171,16 @@ Texte libre possible ; seul le HTML `<span class='font-8'>…</span>` (police r�
 | #10 | Tableau de 4 rangées de 18 modules | fait par #8 |
 | #10 | Import / export JSON (suggestion d'une PR) | à étudier : bouton pour enregistrer et recharger un fichier `.json`, en plus du lien permanent |
 | #11 | Format 3 cm imprimé plus haut que 3 cm | corrigé : en impression 3 cm, logo limité à 0,8 cm, application et emplacement en 8 pt interligne 1,1 ; tient en 3 cm jusqu'à 2 lignes d'application et 4 lignes d'emplacement (au-delà, la ligne grandit) ; hauteur 2,8 cm (Schneider) non retenue |
+| #13 | Pictogrammes non imprimés (macOS, Safari probable, format 3 cm) | corrigé sans test sur Mac : `filter: opacity(0.7)` des logos remplacé par `opacity: 0.7`, mieux restitué à l'impression ; auteur au compte supprimé, issue fermée |
 | #9 | « & » dans le lien permanent | corrigé, anciens liens relus |
 | #9 | Pictos domotique (Tydom, Tahoma), compteur solaire | à étudier (§ 4.4) |
 | #9 | Emplacements vides sans grisage | à étudier (§ 4.3) |
 | #9 | Nom du tableau | à étudier |
+| #14 | Domotique, Prise extérieure, Lumière extérieure, Volet piscine | fait (§ 4.4) : « Domotique » (`smart-home`), « Prise extérieure » (`prise-terre`), « Éclairage extérieur » (`eclairage`), « Volet piscine » (`volets` provisoire) |
+| #14 | PAC intérieure, PAC extérieure | « Pompe à chaleur » existe (texte libre pour préciser) ; logos `pompe-chaleur` (unité extérieure) et `pac-interieure` à créer (§ 6) |
+| #14 | Piscine, Portail / Porte de garage, Tableau de communication | doublons de #7, #4/#5, #6 (§ 6) |
+| #14 | Pompe (piscine), Caméra, Cinéma (TV, projecteur) | manquants : applications et logos `pompe`, `camera`, `tv` à créer (§ 6) |
+| #15 | Panneaux photovoltaïques (disjoncteur de la production solaire) | doublon de #7 et #9 : logo `solaire` à créer en priorité (§ 6) |
 
 Pour chaque nouvelle demande : ajouter une ligne ici et indiquer la section concernée.
 
@@ -178,17 +188,26 @@ Pour chaque nouvelle demande : ajouter une ligne ici et indiquer la section conc
 
 Plusieurs issues attendent le même travail : dessiner de nouveaux logos. Les regrouper en un seul lot permet de répondre à toutes à la fois.
 
-| Logo à créer | Application | Issues | Remplacement provisoire |
-|---|---|---|---|
-| `portail.png` | Portail | #4, #5 | aucun |
-| `porte-garage.png` | Porte de garage | #5, #7 | aucun |
-| `informatique.png` | Informatique / Coffret de communication | #5, #6, #7 | aucun |
-| `solaire.png` | Production solaire (panneaux, compteur) | #7, #9 | aucun |
-| `piscine.png` | Piscine | #7 | aucun |
-| `seche-serviette.png` | Sèche serviette | #4 | `radiateur` |
-| `pompe-chaleur.png` | Pompe à chaleur | #7 | `climatiseur` |
+Le lot complet compte 12 logos. Ils répondent à toutes les demandes ouvertes (#4, #5, #6, #7, #9, #11, #14, #15) :
 
-À vérifier : les boîtiers domotiques (Tydom, Tahoma) de #9 sont peut-être déjà couverts par « Smart Home ».
+| Logo à créer | Application(s) | Issues | Remplacement provisoire |
+|---|---|---|---|
+| `portail.png` | Portail | #4, #5, #14 | aucun |
+| `porte-garage.png` | Porte de garage | #5, #7, #14 | aucun |
+| `informatique.png` | Informatique, Coffret / Tableau de communication (switch, box, ordinateur) | #5, #6, #7, #11, #14 | aucun |
+| `solaire.png` | Production solaire (panneaux photovoltaïques, compteur) | #7, #9, #15 | aucun |
+| `piscine.png` | Piscine (départ vers un tableau dédié) | #7, #14 | aucun |
+| `pompe.png` | Pompe (piscine, relevage, forage) | #14 | aucun |
+| `camera.png` | Caméra | #14 | aucun |
+| `tv.png` | TV, Cinéma (téléviseur, projecteur) | #11, #14 | aucun |
+| `pompe-chaleur.png` | Pompe à chaleur, PAC extérieure | #7, #14 | `climatiseur` |
+| `pac-interieure.png` | PAC intérieure (module hydraulique type Altherma) | #14 | `climatiseur` / `chauffe-eau` |
+| `seche-serviette.png` | Sèche serviette | #4 | `radiateur` |
+| `volet-piscine.png` | Volet piscine | #14 | `volets` |
+
+Priorité suggérée : les logos demandés par plusieurs issues (`portail`, `porte-garage`, `informatique`, `piscine`, `pompe-chaleur`, `tv`, `solaire`). Le logo `volet-piscine` est le moins utile, car `volets` convient déjà.
+
+Déjà couverts sans nouveau logo : boîtiers domotiques (Tydom, Tahoma, #9) et « Domotique » (#14) par `smart-home`. Prise et éclairage extérieurs (#14) utilisent `prise-terre` et `eclairage`.
 
 Contraintes pour chaque logo : PNG 50 × 50 px avec transparence (RGBA), au style des logos existants de `img/`, nom en minuscules avec tirets, puis une entrée dans `applications` (`index.html`) et une ligne au § 4.4.
 
