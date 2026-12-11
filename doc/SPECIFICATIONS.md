@@ -41,7 +41,11 @@ Un tableau est une liste de rangées ; une rangée contient des modules. Clés c
 
 Exemple : `?json&format=3cm&data=[{"modules":[{"a":"Interrupteur différentiel","m":2},{"a":"Four","l":"Cuisine"}]}]`
 
-Une rangée compte **13 modules** (valeur fixe `taille: 13`) ; elle est complétée par des modules vides.
+Une rangée compte **13 ou 18 modules** (choix « Modules par rangée », paramètre `&modules=13|18` du lien permanent, 13 par défaut) ; elle est complétée par des modules vides.
+
+Une page A4 paysage (29,7 cm) ne peut pas contenir 18 modules (32,4 cm) : une rangée de plus de 13 modules est affichée et imprimée en 2 bandes, les 13 premiers modules puis la suite, à coller bout à bout.
+
+Le paramètre `data` reste toujours le dernier du lien (relecture des anciens liens non encodés).
 
 ## 4. Inventaires
 
@@ -157,6 +161,8 @@ Texte libre possible ; seul le HTML `<span class='font-8'>…</span>` (police r�
 | #7 | Store extérieur | fait (§ 4.4) : « Store », logo `volets` provisoire |
 | #7 | Équipement informatique | doublon de #5 |
 | #7 | Piscine | manquant : application « Piscine » et logo `piscine.png` à créer (§ 4.4, § 4.5) |
+| #8 | Rangées de 18 modules (Schneider Resi9, Hager, Legrand) | fait (§ 3) : choix 13 / 18 modules par rangée, paramètre `modules` du lien permanent, rangée de 18 imprimée en 2 bandes (13 + 5) à coller bout à bout |
+| #8 | Couleur des icônes et du texte | à étudier (§ 4.3) |
 | #9 | « & » dans le lien permanent | corrigé, anciens liens relus |
 | #9 | Pictos domotique (Tydom, Tahoma), compteur solaire | à étudier (§ 4.4) |
 | #9 | Emplacements vides sans grisage | à étudier (§ 4.3) |
@@ -164,7 +170,24 @@ Texte libre possible ; seul le HTML `<span class='font-8'>…</span>` (police r�
 
 Pour chaque nouvelle demande : ajouter une ligne ici et indiquer la section concernée.
 
-## 6. Écarts connus
+## 6. Lot de logos à créer
 
-- Le mode d'emploi annonce « Je configure la taille et le nombre de modules par rangée », mais le nombre de modules par rangée est fixé à 13 dans le code.
+Plusieurs issues attendent le même travail : dessiner de nouveaux logos. Les regrouper en un seul lot permet de répondre à toutes à la fois.
+
+| Logo à créer | Application | Issues | Remplacement provisoire |
+|---|---|---|---|
+| `portail.png` | Portail | #4, #5 | aucun |
+| `porte-garage.png` | Porte de garage | #5, #7 | aucun |
+| `informatique.png` | Informatique / Coffret de communication | #5, #6, #7 | aucun |
+| `solaire.png` | Production solaire (panneaux, compteur) | #7, #9 | aucun |
+| `piscine.png` | Piscine | #7 | aucun |
+| `seche-serviette.png` | Sèche serviette | #4 | `radiateur` |
+| `pompe-chaleur.png` | Pompe à chaleur | #7 | `climatiseur` |
+
+À vérifier : les boîtiers domotiques (Tydom, Tahoma) de #9 sont peut-être déjà couverts par « Smart Home ».
+
+Contraintes pour chaque logo : PNG 50 × 50 px avec transparence (RGBA), au style des logos existants de `img/`, nom en minuscules avec tirets, puis une entrée dans `applications` (`index.html`) et une ligne au § 4.4.
+
+## 7. Écarts connus
+
 - « Prise de courant » et « Prise de courant » avec espace final sont deux entrées distinctes (sans terre / avec terre) qui s'affichent pareil dans la liste.

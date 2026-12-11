@@ -218,10 +218,41 @@
 			td.selected {
 				border-width: 0px;
 			}
+			/* une bande n'est jamais coupée entre deux pages */
+			table {
+				break-inside: avoid;
+			}
 		}
 		
 		.rangee-0{
 			page-break-before: always;
+		}
+
+		/* rangée centrée, ses bandes alignées à gauche */
+		.rangee {
+			width: fit-content;
+			margin: 0 auto;
+		}
+
+		/* 2e bande d'une rangée : rapprochée de la 1re pour montrer qu'elles forment une seule rangée */
+		.rangee table + table {
+			margin-top: 4px;
+		}
+
+		/* à l'impression, plus d'espace entre les 2 bandes pour faciliter la découpe */
+		@media print {
+			.rangee table + table {
+				margin-top: 0.3cm;
+			}
+		}
+
+		/* boutons de choix de la taille du module : texte noir, contour gris clair, bleu si coché */
+		.btn-choix {
+			--bs-btn-color: var(--bs-body-color);
+			--bs-btn-border-color: var(--bs-border-color);
+			--bs-btn-active-color: #fff;
+			--bs-btn-active-bg: var(--bs-primary);
+			--bs-btn-active-border-color: var(--bs-primary);
 		}
 
 		.electric-panel {
@@ -373,7 +404,15 @@
 							<option value="3cm-app">3cm (application)</option>
 							<option value="5cm">5cm</option>
 						</select>
-						
+
+						<label id="labelModulesRangee" class="col-form-label ms-3">Modules par rangée</label>
+						<div class="btn-group ms-2" role="group" aria-labelledby="labelModulesRangee">
+							<template v-for="nb in [13, 18]">
+								<input type="radio" class="btn-check" name="radioModulesRangee" :id="'radioModulesRangee' + nb"
+									autocomplete="off" :checked="taille == nb" @change="changeTaille(nb)">
+								<label class="btn btn-outline-secondary" :for="'radioModulesRangee' + nb">{{nb}}</label>
+							</template>
+						</div>
 
 						<a class="btn btn-secondary ms-2 action-add" @click="addRow"><i class="bi bi-plus-square"></i>
 							Ajouter une
@@ -392,29 +431,33 @@
 
 
 	<div :class="'tableau-electrique etiquettes-'+format">
-		<div v-if="rangees.length > 0" v-for="(rangee,idxRg) in rangees">
-			<table :class="'mx-auto rangee-'+(idxRg%3)">
+		<div v-if="rangees.length > 0" v-for="(rangee,idxRg) in rangees" :class="'rangee rangee-'+(idxRg%3)">
+			<!-- Une rangée de plus de 13 modules ne tient pas sur une page A4 : elle est imprimée en 2 bandes -->
+			<table v-for="bande in bandes(rangee.modules)">
 				<tbody>
 					<tr class="icon">
-						<td v-for="(module,idxMod) in rangee.modules" :class="css(module,idxRg,idxMod)"><img
+						<td v-for="{ module, idxMod } in bande" :class="css(module,idxRg,idxMod)"><img
 								:src="srcImg(module)" @click="changeIcon(module)"></td>
 					</tr>
 					<tr class="application">
-						<td v-for="(module,idxMod) in rangee.modules" :class="css(module,idxRg,idxMod)"
+						<td v-for="{ module, idxMod } in bande" :class="css(module,idxRg,idxMod)"
 							@click="changeApplication(module)">{{module.app}}</td>
 					</tr>
 					<tr class="emplacement">
-						<td v-for="(module,idxMod) in rangee.modules" :class="cssModuleColor(module,idxRg,idxMod)"
+						<td v-for="{ module, idxMod } in bande" :class="cssModuleColor(module,idxRg,idxMod)"
 							v-html="loc(module)"></td>
 					</tr>
 					<tr class="select d-print-none">
-						<td v-for="(module,idxMod) in rangee.modules">
+						<td v-for="{ module, idxMod } in bande">
 							<a @click="selectModule(idxRg,idxMod)" data-bs-toggle="modal"
 								data-bs-target="#exampleModal"><i class="edit-mod bi-pencil-fill"></i></a>
 						</td>
 					</tr>
 				</tbody>
 			</table>
+			<div v-if="bandes(rangee.modules).length > 1" class="d-print-none text-muted small">
+				Rangée {{idxRg+1}} · {{rowSize(rangee.modules)}} modules en 2 bandes, à coller bout à bout
+			</div>
 
 		</div>
 
@@ -504,8 +547,7 @@
 													<input type="radio" class="btn-check" name="radioSize" :id="'radioSize' + size"
 														autocomplete="off" :value="size" :checked="(selectedModule.mod || 1) == size"
 														@change="editModule($event,'size')">
-													<label class="btn btn-outline-secondary" :for="'radioSize' + size"
-														style="--bs-btn-color: var(--bs-body-color); --bs-btn-border-color: var(--bs-border-color); --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bs-primary); --bs-btn-active-border-color: var(--bs-primary);">{{size}}</label>
+													<label class="btn btn-outline-secondary btn-choix" :for="'radioSize' + size">{{size}}</label>
 												</template>
 											</div>
 										</div>
@@ -832,6 +874,28 @@
 					}
 					return size;
 				},
+				changeTaille: function (taille) {
+					this.taille = taille;
+					for (const rangee of this.rangees) {
+						const row = rangee.modules;
+						// Rangée trop courte : complétée avec des modules vides
+						this.checkRowSize(row);
+						// Rangée trop longue : on ne retire que des modules vides, en fin de rangée
+						while (this.rowSize(row) > this.taille && this.isEmptyModule(row[row.length - 1])) {
+							row.pop();
+						}
+					}
+				},
+				bandes: function (modules) {
+					// Les 13 premiers modules dans la 1re bande, la suite dans la 2e
+					const bandes = [[], []];
+					let size = 0;
+					modules.forEach((module, idxMod) => {
+						size += module.mod > 1 ? Number(module.mod) : 1;
+						bandes[size > 13 ? 1 : 0].push({ module, idxMod });
+					});
+					return bandes.filter(bande => bande.length > 0);
+				},
 				checkRowSize(row) {
 					// Complète la rangée avec des modules vides
 					let missingMod = this.taille - this.rowSize(row);
@@ -862,7 +926,7 @@
 					navigator.clipboard.writeText(this.toPermaLink());
 				},
 				toPermaLink: function () {
-					return window.location.origin + window.location.pathname + '?json&format='+this.format+'&data=' + this.toData(true);
+					return window.location.origin + window.location.pathname + '?json&format='+this.format+'&modules='+this.taille+'&data=' + this.toData(true);
 				},
 				toData: function (json) {
 					// On travaille sur une copie
@@ -975,6 +1039,11 @@
 				const format = urlParams.get('format');
 				if (['3cm', '3cm-app', '5cm'].includes(format)) {
 					this.format = format;
+				}
+				// Nombre de modules par rangée, à lire avant les données (complétion des rangées)
+				const modules = urlParams.get('modules');
+				if (['13', '18'].includes(modules)) {
+					this.taille = Number(modules);
 				}
 				if (data) {
 					try {
