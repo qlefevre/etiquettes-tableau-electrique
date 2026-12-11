@@ -210,8 +210,9 @@
 		}
 
 
+		/* opacity plutôt que filter : Safari n'imprime pas toujours les images filtrées (issue 13) */
 		.icon img {
-			filter: opacity(0.7);
+			opacity: 0.7;
 		}
 
 		.data,
