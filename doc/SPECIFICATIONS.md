@@ -23,6 +23,7 @@ Générer et imprimer, depuis un simple navigateur, les étiquettes d'un tableau
 | Logos | PNG dans `img/` | nom du fichier = identifiant du logo |
 | Sauvegarde | lien permanent `?json&format=…&data=…` | JSON encodé par `encodeURIComponent` |
 | Impression | CSS `@media print` + `print-color-adjust: exact` | dimensions en cm, couleurs de fond forcées |
+| Statistiques | GoatCounter (`etiquettes-tableau.goatcounter.com`) | sans cookie, ordre de grandeur des visites |
 
 Principe : rester simple, sans dépendance npm ni build ; toute nouvelle bibliothèque est à discuter dans une issue.
 
@@ -104,17 +105,20 @@ Texte du bandeau : blanc, gras. Ajout d'une couleur : classe CSS `.emplacement-<
 | VMC | `vmc` |
 | Disjoncteur | `disjoncteur` |
 | Radiateur | `radiateur` |
+| Sèche serviette | `radiateur` (provisoire, logo dédié à trouver) |
 | Climatiseur | `climatiseur` |
+| Pompe à chaleur | `climatiseur` (provisoire, logo dédié à trouver) |
 | Chauffe eau | `chauffe-eau` |
 | Contacteur HP/HC | `contacteur-hphc` |
 | Chargeur de voiture | `chargeur-voiture` |
 | Volets | `volets` |
+| Store | `volets` (provisoire) |
 | Réfrigérateur | `refrigerateur` |
 | Congélateur | `congelateur` |
 | Parafoudre | `parafoudre` |
 | Smart Home | `smart-home` |
 
-28 applications. L'application reste modifiable en texte libre ; le logo peut être changé indépendamment (clic sur le logo). Ajout : entrée dans `applications` (`index.html`) + PNG dans `img/`.
+31 applications. L'application reste modifiable en texte libre ; le logo peut être changé indépendamment (clic sur le logo). Ajout : entrée dans `applications` (`index.html`) + PNG dans `img/`.
 
 ### 4.5 Logos disponibles
 
@@ -135,6 +139,24 @@ Texte libre possible ; seul le HTML `<span class='font-8'>…</span>` (police r�
 | Issue | Demande | État |
 |---|---|---|
 | #1 | Couleur par module | fait (§ 4.3), impression des couleurs OK |
+| #3 | Icônes Radiateur, Climatisation, Chauffe-eau, Contacteur HP/HC | fait (§ 4.4) : Radiateur, Climatiseur, Chauffe eau, Contacteur HP/HC ; rien ne manque, issue à fermer |
+| #4 | Chargeur de voiture, Volets, prise avec terre | fait (§ 4.4) : Chargeur de voiture, Volets, Prise de courant (logo `prise-terre`) |
+| #4 | Sèche-serviettes | fait (§ 4.4) : « Sèche serviette », logo `radiateur` provisoire ; **à faire : trouver un logo dédié `seche-serviette.png`** |
+| #4 | Portail | manquant : application et logo `portail.png` à créer (§ 4.4, § 4.5) |
+| #5 | Ajout de couleurs | à préciser : 8 couleurs existent (§ 4.3), demander lesquelles manquent |
+| #5 | Portail | doublon de #4 |
+| #5 | Porte de garage | manquant : application et logo `porte-garage.png` à créer (§ 4.4, § 4.5) |
+| #5 | Réfrigérateur | fait (§ 4.4) : « Réfrigérateur » |
+| #5 | Matériel informatique (switch RJ45, Raspberry Pi) | manquant : application « Informatique » et logo `informatique.png` à créer (§ 4.4, § 4.5) |
+| #6 | Congélateur, Réfrigérateur | fait (§ 4.4) |
+| #6 | Modules de communication (NF C 15-100) | manquant, à préciser avec l'auteur : application « Coffret de communication » (circuit dédié au tableau de communication), à traiter avec le logo informatique de #5 (§ 4.4, § 4.5) |
+| #7 | Parafoudre | fait (§ 4.4) |
+| #7 | Panneau solaire / production solaire | manquant : application « Production solaire » et logo `solaire.png` à créer, couvre aussi le compteur solaire de #9 (§ 4.4, § 4.5) |
+| #7 | Pompe à chaleur | fait (§ 4.4) : « Pompe à chaleur », logo `climatiseur` provisoire ; **à faire : trouver un logo dédié `pompe-chaleur.png`** |
+| #7 | Porte de garage | doublon de #5 |
+| #7 | Store extérieur | fait (§ 4.4) : « Store », logo `volets` provisoire |
+| #7 | Équipement informatique | doublon de #5 |
+| #7 | Piscine | manquant : application « Piscine » et logo `piscine.png` à créer (§ 4.4, § 4.5) |
 | #9 | « & » dans le lien permanent | corrigé, anciens liens relus |
 | #9 | Pictos domotique (Tydom, Tahoma), compteur solaire | à étudier (§ 4.4) |
 | #9 | Emplacements vides sans grisage | à étudier (§ 4.3) |
